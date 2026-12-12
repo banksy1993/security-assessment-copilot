@@ -1,0 +1,586 @@
+{
+  "actions": [
+    {
+      "dataset_id": "iam_demo",
+      "result": {
+        "allow_statement_count": 3,
+        "counts_by_review_priority": {
+          "high": 2,
+          "informational": 3,
+          "medium": 3
+        },
+        "deny_statement_count": 1,
+        "findings": [
+          {
+            "effect": "Allow",
+            "explanation": "Action '*' matches broadly. This match alone does not establish usable administrator access.",
+            "field": "Action",
+            "matched_values": [
+              "*"
+            ],
+            "recommendation": "Identify required operations and review resource scope, conditions, and other policies before narrowing the statement.",
+            "review_priority": "high",
+            "rule_id": "IAM001",
+            "statement_context": {
+              "Action": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestedRegion": "us-west-2"
+                }
+              },
+              "Effect": "Allow",
+              "Resource": "*",
+              "Sid": "SyntheticBroadAllow"
+            },
+            "statement_index": 0,
+            "statement_sid": "SyntheticBroadAllow",
+            "title": "Allow uses the all-actions token"
+          },
+          {
+            "effect": "Allow",
+            "explanation": "NotResource defines exclusions. Its meaning depends on the statement effect and applicable scope. A Deny does not grant access to excluded items.",
+            "field": "NotResource",
+            "matched_values": [
+              "arn:aws:s3:::amzn-s3-demo-excluded-bucket"
+            ],
+            "recommendation": "Review the complement of the listed values, conditions, and all applicable policies; this tool does not expand exclusions.",
+            "review_priority": "high",
+            "rule_id": "IAM006",
+            "statement_context": {
+              "Effect": "Allow",
+              "NotAction": "iam:*",
+              "NotResource": "arn:aws:s3:::amzn-s3-demo-excluded-bucket",
+              "Sid": "SyntheticExclusionAllow"
+            },
+            "statement_index": 2,
+            "statement_sid": "SyntheticExclusionAllow",
+            "title": "Allow uses NotResource; manual review required"
+          },
+          {
+            "effect": "Allow",
+            "explanation": "The action pattern covers the service's actions; resource and condition applicability still matter.",
+            "field": "Action",
+            "matched_values": [
+              "s3:*"
+            ],
+            "recommendation": "Review the required operations against the service authorization reference and prefer explicit actions where appropriate.",
+            "review_priority": "medium",
+            "rule_id": "IAM002",
+            "statement_context": {
+              "Action": [
+                "s3:*",
+                "iam:Get*"
+              ],
+              "Effect": "Allow",
+              "Resource": "*",
+              "Sid": "SyntheticStorageWildcard"
+            },
+            "statement_index": 1,
+            "statement_sid": "SyntheticStorageWildcard",
+            "title": "Allow uses a service-wide action wildcard"
+          },
+          {
+            "effect": "Allow",
+            "explanation": "An asterisk or question mark can match multiple action names, including future matching actions.",
+            "field": "Action",
+            "matched_values": [
+              "iam:Get*"
+            ],
+            "recommendation": "Inspect which actions the pattern matches and whether its ongoing breadth is intentional.",
+            "review_priority": "medium",
+            "rule_id": "IAM003",
+            "statement_context": {
+              "Action": [
+                "s3:*",
+                "iam:Get*"
+              ],
+              "Effect": "Allow",
+              "Resource": "*",
+              "Sid": "SyntheticStorageWildcard"
+            },
+            "statement_index": 1,
+            "statement_sid": "SyntheticStorageWildcard",
+            "title": "Allow uses a partial action wildcard"
+          },
+          {
+            "effect": "Allow",
+            "explanation": "NotAction defines exclusions. Its meaning depends on the statement effect and applicable scope. A Deny does not grant access to excluded items.",
+            "field": "NotAction",
+            "matched_values": [
+              "iam:*"
+            ],
+            "recommendation": "Review the complement of the listed values, conditions, and all applicable policies; this tool does not expand exclusions.",
+            "review_priority": "medium",
+            "rule_id": "IAM005",
+            "statement_context": {
+              "Effect": "Allow",
+              "NotAction": "iam:*",
+              "NotResource": "arn:aws:s3:::amzn-s3-demo-excluded-bucket",
+              "Sid": "SyntheticExclusionAllow"
+            },
+            "statement_index": 2,
+            "statement_sid": "SyntheticExclusionAllow",
+            "title": "Allow uses NotAction; manual review required"
+          },
+          {
+            "effect": "Allow",
+            "explanation": "Resource '*' may be required for actions that do not support resource-level permissions. This is a review prompt, not a vulnerability verdict.",
+            "field": "Resource",
+            "matched_values": [
+              "*"
+            ],
+            "recommendation": "Check action-specific resource support before considering a narrower ARN or splitting the statement.",
+            "review_priority": "informational",
+            "rule_id": "IAM004",
+            "statement_context": {
+              "Action": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestedRegion": "us-west-2"
+                }
+              },
+              "Effect": "Allow",
+              "Resource": "*",
+              "Sid": "SyntheticBroadAllow"
+            },
+            "statement_index": 0,
+            "statement_sid": "SyntheticBroadAllow",
+            "title": "Allow uses the all-resources token"
+          },
+          {
+            "effect": "Allow",
+            "explanation": "Resource '*' may be required for actions that do not support resource-level permissions. This is a review prompt, not a vulnerability verdict.",
+            "field": "Resource",
+            "matched_values": [
+              "*"
+            ],
+            "recommendation": "Check action-specific resource support before considering a narrower ARN or splitting the statement.",
+            "review_priority": "informational",
+            "rule_id": "IAM004",
+            "statement_context": {
+              "Action": [
+                "s3:*",
+                "iam:Get*"
+              ],
+              "Effect": "Allow",
+              "Resource": "*",
+              "Sid": "SyntheticStorageWildcard"
+            },
+            "statement_index": 1,
+            "statement_sid": "SyntheticStorageWildcard",
+            "title": "Allow uses the all-resources token"
+          },
+          {
+            "effect": "Deny",
+            "explanation": "NotAction defines exclusions. Its meaning depends on the statement effect and applicable scope. A Deny does not grant access to excluded items.",
+            "field": "NotAction",
+            "matched_values": [
+              "iam:*"
+            ],
+            "recommendation": "Review the complement of the listed values, conditions, and all applicable policies; this tool does not expand exclusions.",
+            "review_priority": "informational",
+            "rule_id": "IAM005",
+            "statement_context": {
+              "Condition": {
+                "StringNotEquals": {
+                  "aws:RequestedRegion": "us-west-2"
+                }
+              },
+              "Effect": "Deny",
+              "NotAction": [
+                "iam:*"
+              ],
+              "Resource": "*",
+              "Sid": "SyntheticRegionalDeny"
+            },
+            "statement_index": 3,
+            "statement_sid": "SyntheticRegionalDeny",
+            "title": "Deny uses NotAction; manual review required"
+          }
+        ],
+        "limitations": [
+          "This is structural triage, not full AWS policy validation or an effective-permissions calculation.",
+          "Only identity-based policy documents are supported. Resource policies, trust policies, SCPs, and RCPs are out of scope.",
+          "Conditions and Deny statements are preserved but not evaluated; they do not suppress Allow rule matches.",
+          "Actions, ARNs, service resource support, policy variables, and condition operators are not checked against AWS catalogs.",
+          "No rule matches does not mean a policy is safe, deployable, or least privilege."
+        ],
+        "policy_context": {
+          "Statement": [
+            {
+              "Action": "*",
+              "Condition": {
+                "StringEquals": {
+                  "aws:RequestedRegion": "us-west-2"
+                }
+              },
+              "Effect": "Allow",
+              "Resource": "*",
+              "Sid": "SyntheticBroadAllow"
+            },
+            {
+              "Action": [
+                "s3:*",
+                "iam:Get*"
+              ],
+              "Effect": "Allow",
+              "Resource": "*",
+              "Sid": "SyntheticStorageWildcard"
+            },
+            {
+              "Effect": "Allow",
+              "NotAction": "iam:*",
+              "NotResource": "arn:aws:s3:::amzn-s3-demo-excluded-bucket",
+              "Sid": "SyntheticExclusionAllow"
+            },
+            {
+              "Condition": {
+                "StringNotEquals": {
+                  "aws:RequestedRegion": "us-west-2"
+                }
+              },
+              "Effect": "Deny",
+              "NotAction": [
+                "iam:*"
+              ],
+              "Resource": "*",
+              "Sid": "SyntheticRegionalDeny"
+            }
+          ],
+          "Version": "2012-10-17"
+        },
+        "policy_version": "2012-10-17",
+        "rule_match_count": 8,
+        "schema_version": 1,
+        "statement_count": 4,
+        "tool": "iam-policy-reviewer"
+      },
+      "sequence": 1,
+      "tool": "review_iam_policy",
+      "tool_call_id": "demo-1"
+    },
+    {
+      "dataset_id": "remediation_demo",
+      "result": {
+        "as_of": "2026-12-12",
+        "findings": [
+          {
+            "finding": {
+              "asset": "fictional-checkout-service",
+              "business_criticality": "critical",
+              "due_date": "2026-12-18",
+              "id": "DEMO-001",
+              "internet_exposed": false,
+              "owner": "Example Platform Team",
+              "severity": "high",
+              "status": "in_progress",
+              "title": "Synthetic: overly broad production role"
+            },
+            "planning": {
+              "days_overdue": 0,
+              "due_state": "upcoming",
+              "ordering_factors": [
+                "severity=high",
+                "business_criticality=critical",
+                "internet_exposed=false",
+                "due_date=2026-12-18",
+                "id=DEMO-001 (final tie-break)"
+              ],
+              "owner_state": "assigned",
+              "queue_position": 1,
+              "review_note": "Confirm owner, evidence, dependencies, and capacity before committing to this order."
+            }
+          },
+          {
+            "finding": {
+              "asset": "fictional-marketing-portal",
+              "business_criticality": "standard",
+              "due_date": "2026-12-10",
+              "id": "DEMO-002",
+              "internet_exposed": true,
+              "owner": null,
+              "severity": "high",
+              "status": "open",
+              "title": "Synthetic: stale public application dependency"
+            },
+            "planning": {
+              "days_overdue": 2,
+              "due_state": "overdue",
+              "ordering_factors": [
+                "severity=high",
+                "business_criticality=standard",
+                "internet_exposed=true",
+                "due_date=2026-12-10",
+                "id=DEMO-002 (final tie-break)"
+              ],
+              "owner_state": "unassigned",
+              "queue_position": 2,
+              "review_note": "Confirm owner, evidence, dependencies, and capacity before committing to this order."
+            }
+          },
+          {
+            "finding": {
+              "asset": "fictional-internal-analytics",
+              "business_criticality": "high",
+              "due_date": "2026-12-12",
+              "id": "DEMO-003",
+              "internet_exposed": false,
+              "owner": "Example Operations Team",
+              "severity": "medium",
+              "status": "open",
+              "title": "Synthetic: missing log retention documentation"
+            },
+            "planning": {
+              "days_overdue": 0,
+              "due_state": "due_today",
+              "ordering_factors": [
+                "severity=medium",
+                "business_criticality=high",
+                "internet_exposed=false",
+                "due_date=2026-12-12",
+                "id=DEMO-003 (final tie-break)"
+              ],
+              "owner_state": "assigned",
+              "queue_position": 3,
+              "review_note": "Confirm owner, evidence, dependencies, and capacity before committing to this order."
+            }
+          },
+          {
+            "finding": {
+              "asset": "fictional-development-sandbox",
+              "business_criticality": "standard",
+              "due_date": "2026-12-01",
+              "id": "DEMO-004",
+              "internet_exposed": false,
+              "owner": "Example IT Team",
+              "severity": "low",
+              "status": "open",
+              "title": "Synthetic: obsolete development account"
+            },
+            "planning": {
+              "days_overdue": 11,
+              "due_state": "overdue",
+              "ordering_factors": [
+                "severity=low",
+                "business_criticality=standard",
+                "internet_exposed=false",
+                "due_date=2026-12-01",
+                "id=DEMO-004 (final tie-break)"
+              ],
+              "owner_state": "assigned",
+              "queue_position": 4,
+              "review_note": "Confirm owner, evidence, dependencies, and capacity before committing to this order."
+            }
+          },
+          {
+            "finding": {
+              "asset": "fictional-demo-storage",
+              "business_criticality": "high",
+              "due_date": "2026-12-05",
+              "id": "DEMO-005",
+              "internet_exposed": true,
+              "owner": "Example Cloud Team",
+              "severity": "critical",
+              "status": "resolved",
+              "title": "Synthetic: public storage policy removed"
+            },
+            "planning": {
+              "days_overdue": 0,
+              "due_state": "resolved",
+              "ordering_factors": [],
+              "owner_state": "assigned",
+              "queue_position": null,
+              "review_note": "Resolved items are excluded from the active queue; closure is not independently verified."
+            }
+          }
+        ],
+        "limitations": [
+          "Ordering is a transparent triage policy, not a validated risk score or SLA.",
+          "Severity, asset criticality, exposure, owner, dates, and status are supplied by the user and are not verified.",
+          "Higher severity, criticality, and exposure take precedence over due dates; review urgent exceptions with an accountable decision maker.",
+          "A resolved status is a supplied assertion, not evidence that remediation was verified."
+        ],
+        "ordering_policy": "Active before resolved; active findings by severity, business criticality, internet exposure, earliest due date, then case-sensitive ID. Resolved findings by ID.",
+        "schema_version": "1.0",
+        "summary": {
+          "active": 4,
+          "by_status": {
+            "in_progress": 1,
+            "open": 3,
+            "resolved": 1
+          },
+          "due_today": 1,
+          "overdue": 2,
+          "resolved": 1,
+          "total": 5,
+          "unassigned_active": 1
+        }
+      },
+      "sequence": 2,
+      "tool": "plan_remediation",
+      "tool_call_id": "demo-2"
+    },
+    {
+      "dataset_id": "research_demo",
+      "result": {
+        "as_of": "2026-12-12T12:00:00Z",
+        "claims": [
+          {
+            "confidence": "medium",
+            "id": "CLM-001",
+            "source_ids": [
+              "SRC-001",
+              "SRC-002"
+            ],
+            "text": "The fictional supplier describes a managed monitoring service.",
+            "verification_status": "unreviewed"
+          },
+          {
+            "confidence": "low",
+            "id": "CLM-002",
+            "source_ids": [
+              "SRC-003"
+            ],
+            "text": "A fictional announcement described a planned support expansion.",
+            "verification_status": "partially_verified"
+          },
+          {
+            "confidence": "low",
+            "id": "CLM-003",
+            "source_ids": [],
+            "text": "The supplier may offer round-the-clock support; this claim still needs a source.",
+            "verification_status": "unreviewed"
+          }
+        ],
+        "limitations": [
+          "This report checks supplied records, not source authenticity or claim truth.",
+          "Confidence and verification status are analyst-supplied labels.",
+          "Freshness measures observation time, not publication date or source validity.",
+          "Different URLs or publishers do not establish independent corroboration."
+        ],
+        "project": "Synthetic supplier research exercise",
+        "schema_version": 1,
+        "sources": [
+          {
+            "freshness": "within_window",
+            "id": "SRC-001",
+            "normalized_url": "https://example.com/supplier/services",
+            "note": "Synthetic source record; no website was consulted.",
+            "observed_at": "2026-12-01T10:00:00Z",
+            "publisher": "Example Supplier",
+            "title": "Fictional supplier service description",
+            "url": "https://example.com/supplier/services#overview"
+          },
+          {
+            "freshness": "within_window",
+            "id": "SRC-002",
+            "normalized_url": "https://example.com/supplier/services",
+            "note": "Same normalized URL as SRC-001; not independent corroboration.",
+            "observed_at": "2026-12-02T10:00:00Z",
+            "publisher": "Example Supplier",
+            "title": "Alternate capture of the service description",
+            "url": "HTTPS://EXAMPLE.COM/supplier/services#details"
+          },
+          {
+            "freshness": "stale",
+            "id": "SRC-003",
+            "normalized_url": "https://example.com/bulletin?id=42&edition=archive",
+            "note": "Deliberately old observation to demonstrate a stale flag.",
+            "observed_at": "2026-10-01T10:00:00Z",
+            "publisher": "Example Bulletin",
+            "title": "Fictional historical announcement",
+            "url": "https://example.com/bulletin?id=42&edition=archive"
+          },
+          {
+            "freshness": "future",
+            "id": "SRC-004",
+            "normalized_url": "https://example.com/releases/future",
+            "note": "Deliberately future timestamp to demonstrate a review flag.",
+            "observed_at": "2026-12-13T10:00:00Z",
+            "publisher": "Example Supplier",
+            "title": "Fictional release notice",
+            "url": "https://example.com/releases/future"
+          }
+        ],
+        "stale_days": 30,
+        "summary": {
+          "claim_count": 3,
+          "freshness_counts": {
+            "future": 1,
+            "stale": 1,
+            "within_window": 2
+          },
+          "source_count": 4,
+          "warning_count": 5
+        },
+        "warnings": [
+          {
+            "code": "duplicate_url",
+            "ids": [
+              "SRC-001",
+              "SRC-002"
+            ],
+            "message": "These source records share a normalized URL: https://example.com/supplier/services"
+          },
+          {
+            "code": "source_future",
+            "ids": [
+              "SRC-004"
+            ],
+            "message": "Observation is after as_of."
+          },
+          {
+            "code": "source_stale",
+            "ids": [
+              "SRC-003"
+            ],
+            "message": "Observation is older than 30 days."
+          },
+          {
+            "code": "unreferenced_source",
+            "ids": [
+              "SRC-004"
+            ],
+            "message": "Source is not linked to any claim."
+          },
+          {
+            "code": "unsupported_claim",
+            "ids": [
+              "CLM-003"
+            ],
+            "message": "Claim has no linked source records."
+          }
+        ]
+      },
+      "sequence": 3,
+      "tool": "inspect_source_ledger",
+      "tool_call_id": "demo-3"
+    }
+  ],
+  "case_name": "Synthetic security review workshop",
+  "coverage_basis": "Reviewed means tool results requested and returned during the agent loop, not verified conclusions.",
+  "coverage_warning": "The agent requested results for every dataset; conclusions still require analyst review.",
+  "demo_notice": "Scripted tool-call demonstration; no model inference.",
+  "draft_summary": "Scripted demonstration complete. Review the deterministic tool results below. This text was not generated by an AI model. Source assertions and proposed priorities require analyst review.",
+  "limitations": [
+    "All conclusions require analyst review; source assertions are not verified.",
+    "Model-generated prose can be inaccurate; deterministic results are recorded separately.",
+    "This tool does not establish security, compliance, or effective permissions."
+  ],
+  "limits": {
+    "max_rounds": 6,
+    "max_tool_calls": 12
+  },
+  "mode": "demo",
+  "model": null,
+  "preflight_notice": "All supplied datasets passed local preflight checks before the agent started; these results are not sent to the model until requested.",
+  "reviewed_dataset_ids": [
+    "iam_demo",
+    "remediation_demo",
+    "research_demo"
+  ],
+  "rounds_used": 4,
+  "schema_version": 1,
+  "status": "demo_finished",
+  "unreviewed_dataset_ids": []
+}

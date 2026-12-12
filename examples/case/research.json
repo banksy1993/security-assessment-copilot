@@ -1,0 +1,14 @@
+{
+  "project": "Synthetic supplier research exercise",
+  "sources": [
+    {"id": "SRC-001", "title": "Fictional supplier service description", "publisher": "Example Supplier", "url": "https://example.com/supplier/services#overview", "observed_at": "2026-12-01T10:00:00Z", "note": "Synthetic source record; no website was consulted."},
+    {"id": "SRC-002", "title": "Alternate capture of the service description", "publisher": "Example Supplier", "url": "HTTPS://EXAMPLE.COM/supplier/services#details", "observed_at": "2026-12-02T10:00:00Z", "note": "Same normalized URL as SRC-001; not independent corroboration."},
+    {"id": "SRC-003", "title": "Fictional historical announcement", "publisher": "Example Bulletin", "url": "https://example.com/bulletin?id=42&edition=archive", "observed_at": "2026-10-01T10:00:00Z", "note": "Deliberately old observation to demonstrate a stale flag."},
+    {"id": "SRC-004", "title": "Fictional release notice", "publisher": "Example Supplier", "url": "https://example.com/releases/future", "observed_at": "2026-12-13T10:00:00Z", "note": "Deliberately future timestamp to demonstrate a review flag."}
+  ],
+  "claims": [
+    {"id": "CLM-001", "text": "The fictional supplier describes a managed monitoring service.", "source_ids": ["SRC-001", "SRC-002"], "confidence": "medium", "verification_status": "unreviewed"},
+    {"id": "CLM-002", "text": "A fictional announcement described a planned support expansion.", "source_ids": ["SRC-003"], "confidence": "low", "verification_status": "partially_verified"},
+    {"id": "CLM-003", "text": "The supplier may offer round-the-clock support; this claim still needs a source.", "source_ids": [], "confidence": "low", "verification_status": "unreviewed"}
+  ]
+}

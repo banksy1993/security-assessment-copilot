@@ -1,0 +1,550 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Security Assessment Copilot — Synthetic security review workshop</title><style>
+:root{color-scheme:light;--ink:#172b39;--muted:#526574;--line:#dbe4e8;--paper:#fff;--accent:#0b695f}
+*{box-sizing:border-box}body{margin:0;background:#eef3f5;color:var(--ink);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1240px;margin:auto;padding:36px 24px 60px}header{background:#123e43;color:#fff;padding:32px;border-radius:16px;margin-bottom:22px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:750;opacity:.82;margin:0 0 10px}h1{font-size:clamp(27px,4vw,40px);line-height:1.15;letter-spacing:-.025em;margin:0 0 16px;overflow-wrap:anywhere}
+h2{font-size:22px;line-height:1.25;margin:0 0 8px}h3{font-size:16px;margin:26px 0 10px}.header-meta{display:flex;flex-wrap:wrap;gap:10px 24px;margin:0;font-size:13px}.header-meta strong{color:#c4f5e8}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:20px 0}.notice{border-left:5px solid #bf7813;background:#fffaf0}.notice p{margin:8px 0 0}.notice strong{color:#6c4207}.caption{font-size:13px;color:var(--muted);margin:14px 0 18px;overflow-wrap:anywhere}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}.metric{padding:14px 16px;background:#f1f6f6;border:1px solid #dce8e7;border-radius:9px}.metric strong{font-size:26px;line-height:1.2;display:block;color:var(--accent)}.metric span{display:block;font-size:12px;margin-top:5px;color:var(--muted)}
+.draft{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}.draft-panel{border-top:4px solid #bf7813}.label{display:inline-block;font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.06em;color:#80510e;margin-bottom:12px}.section-kicker{font-size:11px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px}table{border-collapse:collapse;width:100%;font-size:12px;table-layout:auto}th{text-align:left;background:#edf3f4;color:#435866;font-size:11px;padding:12px;white-space:nowrap;vertical-align:bottom}td{padding:12px;vertical-align:top;border-top:1px solid var(--line);overflow-wrap:anywhere;min-width:90px}td strong,td span,td small{display:block}td strong{font-weight:650}td small{font-size:11px;color:var(--muted);margin-top:6px}tr:nth-child(even){background:#fafcfc}code{font:11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.badge{display:inline-block;width:fit-content;padding:3px 7px;border-radius:5px;font-size:10px;line-height:1.4;text-transform:uppercase;font-weight:750;letter-spacing:.03em;white-space:normal}.urgent{color:#8d2f28;background:#fce9e6}.attention{color:#78500b;background:#fff0ce}.neutral{color:#385c66;background:#eaf2f4}
+.limits{font-size:12px;color:var(--muted);margin-top:18px;padding:14px 16px;background:#f6f8f9;border-radius:8px}.limits ul{margin:8px 0 0;padding-left:19px}.limits li+li{margin-top:4px}.empty{padding:18px;background:#f6f8f9;border-radius:8px;color:var(--muted)}details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}summary{cursor:pointer;font-size:12px;font-weight:650;color:var(--accent)}pre{font:11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f5f6;padding:18px;border-radius:8px;max-height:600px;overflow:auto}.footer{font-size:12px;color:var(--muted);padding:5px 2px}a{color:var(--accent)}
+@media(max-width:760px){main{padding:16px 12px 36px}header,.panel{padding:20px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}td{min-width:120px}.header-meta{gap:7px 15px}}
+@media print{body{background:#fff}main{max-width:none;padding:0}header{background:#fff;color:#172b39;border:1px solid #dbe4e8}.header-meta strong{color:#172b39}.panel{break-inside:auto;border-radius:0}.table-wrap{overflow:visible}table{font-size:10px}th,td{padding:7px;min-width:0}tr{break-inside:avoid}pre{max-height:none}details:not([open]){display:none}}
+</style></head><body><main><header><p class="eyebrow">Security Assessment Copilot / Review workspace</p><h1>Synthetic security review workshop</h1><p class="header-meta"><span><strong>Mode</strong> Scripted demo — no model inference</span><span><strong>Status</strong> demo_finished</span><span><strong>Model</strong> None — scripted transport</span></p></header><section class="panel notice"><strong>Scripted tool-call demonstration; no model inference.</strong><p>The agent requested results for every dataset; conclusions still require analyst review.</p><p>All supplied datasets passed local preflight checks before the agent started; these results are not sent to the model until requested.</p><p>Reviewed means tool results requested and returned during the agent loop, not verified conclusions.</p></section><div class="metrics"><div class="metric"><strong>3 / 3</strong><span>Selected datasets</span></div><div class="metric"><strong>3</strong><span>Tool calls recorded</span></div><div class="metric"><strong>4</strong><span>Rounds used</span></div><div class="metric"><strong>0</strong><span>Unselected datasets</span></div></div><p class="caption"><strong>Selected:</strong> iam_demo, remediation_demo, research_demo<br><strong>Not selected:</strong> None</p><section class="panel draft-panel"><span class="label">Unverified draft / Human review required</span><h2>Draft summary</h2><div class="draft">Scripted demonstration complete. Review the deterministic tool results below. This text was not generated by an AI model. Source assertions and proposed priorities require analyst review.</div><aside class="limits"><strong>Interpretation limits</strong><ul><li>All conclusions require analyst review; source assertions are not verified.</li><li>Model-generated prose can be inaccurate; deterministic results are recorded separately.</li><li>This tool does not establish security, compliance, or effective permissions.</li></ul></aside></section><section class="panel" id="action-1"><p class="section-kicker">Action 1 / review_iam_policy</p><h2>IAM policy review</h2><p class="caption">Dataset: <strong>iam_demo</strong> · Call: demo-1</p><div class="metrics"><div class="metric"><strong>4</strong><span>Statements</span></div><div class="metric"><strong>8</strong><span>Review matches</span></div><div class="metric"><strong>3</strong><span>Allow statements</span></div><div class="metric"><strong>1</strong><span>Deny statements</span></div></div><p class="caption">Priorities describe review order, not proven vulnerability severity. Conditions and Deny statements are preserved but not evaluated.</p><div class="table-wrap"><table><thead><tr><th scope="col">Review priority</th><th scope="col">Statement</th><th scope="col">Why it matched</th><th scope="col">Matched values</th><th scope="col">Analyst next step</th></tr></thead><tbody><tr><td><span class="badge urgent">high</span></td><td><strong>Statement[0]</strong><small>SyntheticBroadAllow · Allow</small></td><td><strong>IAM001 · Allow uses the all-actions token</strong><small>Action &#x27;*&#x27; matches broadly. This match alone does not establish usable administrator access.</small></td><td><strong>Action</strong><small><code>*</code></small></td><td>Identify required operations and review resource scope, conditions, and other policies before narrowing the statement.</td></tr><tr><td><span class="badge urgent">high</span></td><td><strong>Statement[2]</strong><small>SyntheticExclusionAllow · Allow</small></td><td><strong>IAM006 · Allow uses NotResource; manual review required</strong><small>NotResource defines exclusions. Its meaning depends on the statement effect and applicable scope. A Deny does not grant access to excluded items.</small></td><td><strong>NotResource</strong><small><code>arn:aws:s3:::amzn-s3-demo-excluded-bucket</code></small></td><td>Review the complement of the listed values, conditions, and all applicable policies; this tool does not expand exclusions.</td></tr><tr><td><span class="badge attention">medium</span></td><td><strong>Statement[1]</strong><small>SyntheticStorageWildcard · Allow</small></td><td><strong>IAM002 · Allow uses a service-wide action wildcard</strong><small>The action pattern covers the service&#x27;s actions; resource and condition applicability still matter.</small></td><td><strong>Action</strong><small><code>s3:*</code></small></td><td>Review the required operations against the service authorization reference and prefer explicit actions where appropriate.</td></tr><tr><td><span class="badge attention">medium</span></td><td><strong>Statement[1]</strong><small>SyntheticStorageWildcard · Allow</small></td><td><strong>IAM003 · Allow uses a partial action wildcard</strong><small>An asterisk or question mark can match multiple action names, including future matching actions.</small></td><td><strong>Action</strong><small><code>iam:Get*</code></small></td><td>Inspect which actions the pattern matches and whether its ongoing breadth is intentional.</td></tr><tr><td><span class="badge attention">medium</span></td><td><strong>Statement[2]</strong><small>SyntheticExclusionAllow · Allow</small></td><td><strong>IAM005 · Allow uses NotAction; manual review required</strong><small>NotAction defines exclusions. Its meaning depends on the statement effect and applicable scope. A Deny does not grant access to excluded items.</small></td><td><strong>NotAction</strong><small><code>iam:*</code></small></td><td>Review the complement of the listed values, conditions, and all applicable policies; this tool does not expand exclusions.</td></tr><tr><td><span class="badge neutral">informational</span></td><td><strong>Statement[0]</strong><small>SyntheticBroadAllow · Allow</small></td><td><strong>IAM004 · Allow uses the all-resources token</strong><small>Resource &#x27;*&#x27; may be required for actions that do not support resource-level permissions. This is a review prompt, not a vulnerability verdict.</small></td><td><strong>Resource</strong><small><code>*</code></small></td><td>Check action-specific resource support before considering a narrower ARN or splitting the statement.</td></tr><tr><td><span class="badge neutral">informational</span></td><td><strong>Statement[1]</strong><small>SyntheticStorageWildcard · Allow</small></td><td><strong>IAM004 · Allow uses the all-resources token</strong><small>Resource &#x27;*&#x27; may be required for actions that do not support resource-level permissions. This is a review prompt, not a vulnerability verdict.</small></td><td><strong>Resource</strong><small><code>*</code></small></td><td>Check action-specific resource support before considering a narrower ARN or splitting the statement.</td></tr><tr><td><span class="badge neutral">informational</span></td><td><strong>Statement[3]</strong><small>SyntheticRegionalDeny · Deny</small></td><td><strong>IAM005 · Deny uses NotAction; manual review required</strong><small>NotAction defines exclusions. Its meaning depends on the statement effect and applicable scope. A Deny does not grant access to excluded items.</small></td><td><strong>NotAction</strong><small><code>iam:*</code></small></td><td>Review the complement of the listed values, conditions, and all applicable policies; this tool does not expand exclusions.</td></tr></tbody></table></div><aside class="limits"><strong>Interpretation limits</strong><ul><li>This is structural triage, not full AWS policy validation or an effective-permissions calculation.</li><li>Only identity-based policy documents are supported. Resource policies, trust policies, SCPs, and RCPs are out of scope.</li><li>Conditions and Deny statements are preserved but not evaluated; they do not suppress Allow rule matches.</li><li>Actions, ARNs, service resource support, policy variables, and condition operators are not checked against AWS catalogs.</li><li>No rule matches does not mean a policy is safe, deployable, or least privilege.</li></ul></aside><details><summary>Inspect the complete machine-readable result</summary><pre>{
+  &quot;allow_statement_count&quot;: 3,
+  &quot;counts_by_review_priority&quot;: {
+    &quot;high&quot;: 2,
+    &quot;informational&quot;: 3,
+    &quot;medium&quot;: 3
+  },
+  &quot;deny_statement_count&quot;: 1,
+  &quot;findings&quot;: [
+    {
+      &quot;effect&quot;: &quot;Allow&quot;,
+      &quot;explanation&quot;: &quot;Action &#x27;*&#x27; matches broadly. This match alone does not establish usable administrator access.&quot;,
+      &quot;field&quot;: &quot;Action&quot;,
+      &quot;matched_values&quot;: [
+        &quot;*&quot;
+      ],
+      &quot;recommendation&quot;: &quot;Identify required operations and review resource scope, conditions, and other policies before narrowing the statement.&quot;,
+      &quot;review_priority&quot;: &quot;high&quot;,
+      &quot;rule_id&quot;: &quot;IAM001&quot;,
+      &quot;statement_context&quot;: {
+        &quot;Action&quot;: &quot;*&quot;,
+        &quot;Condition&quot;: {
+          &quot;StringEquals&quot;: {
+            &quot;aws:RequestedRegion&quot;: &quot;us-west-2&quot;
+          }
+        },
+        &quot;Effect&quot;: &quot;Allow&quot;,
+        &quot;Resource&quot;: &quot;*&quot;,
+        &quot;Sid&quot;: &quot;SyntheticBroadAllow&quot;
+      },
+      &quot;statement_index&quot;: 0,
+      &quot;statement_sid&quot;: &quot;SyntheticBroadAllow&quot;,
+      &quot;title&quot;: &quot;Allow uses the all-actions token&quot;
+    },
+    {
+      &quot;effect&quot;: &quot;Allow&quot;,
+      &quot;explanation&quot;: &quot;NotResource defines exclusions. Its meaning depends on the statement effect and applicable scope. A Deny does not grant access to excluded items.&quot;,
+      &quot;field&quot;: &quot;NotResource&quot;,
+      &quot;matched_values&quot;: [
+        &quot;arn:aws:s3:::amzn-s3-demo-excluded-bucket&quot;
+      ],
+      &quot;recommendation&quot;: &quot;Review the complement of the listed values, conditions, and all applicable policies; this tool does not expand exclusions.&quot;,
+      &quot;review_priority&quot;: &quot;high&quot;,
+      &quot;rule_id&quot;: &quot;IAM006&quot;,
+      &quot;statement_context&quot;: {
+        &quot;Effect&quot;: &quot;Allow&quot;,
+        &quot;NotAction&quot;: &quot;iam:*&quot;,
+        &quot;NotResource&quot;: &quot;arn:aws:s3:::amzn-s3-demo-excluded-bucket&quot;,
+        &quot;Sid&quot;: &quot;SyntheticExclusionAllow&quot;
+      },
+      &quot;statement_index&quot;: 2,
+      &quot;statement_sid&quot;: &quot;SyntheticExclusionAllow&quot;,
+      &quot;title&quot;: &quot;Allow uses NotResource; manual review required&quot;
+    },
+    {
+      &quot;effect&quot;: &quot;Allow&quot;,
+      &quot;explanation&quot;: &quot;The action pattern covers the service&#x27;s actions; resource and condition applicability still matter.&quot;,
+      &quot;field&quot;: &quot;Action&quot;,
+      &quot;matched_values&quot;: [
+        &quot;s3:*&quot;
+      ],
+      &quot;recommendation&quot;: &quot;Review the required operations against the service authorization reference and prefer explicit actions where appropriate.&quot;,
+      &quot;review_priority&quot;: &quot;medium&quot;,
+      &quot;rule_id&quot;: &quot;IAM002&quot;,
+      &quot;statement_context&quot;: {
+        &quot;Action&quot;: [
+          &quot;s3:*&quot;,
+          &quot;iam:Get*&quot;
+        ],
+        &quot;Effect&quot;: &quot;Allow&quot;,
+        &quot;Resource&quot;: &quot;*&quot;,
+        &quot;Sid&quot;: &quot;SyntheticStorageWildcard&quot;
+      },
+      &quot;statement_index&quot;: 1,
+      &quot;statement_sid&quot;: &quot;SyntheticStorageWildcard&quot;,
+      &quot;title&quot;: &quot;Allow uses a service-wide action wildcard&quot;
+    },
+    {
+      &quot;effect&quot;: &quot;Allow&quot;,
+      &quot;explanation&quot;: &quot;An asterisk or question mark can match multiple action names, including future matching actions.&quot;,
+      &quot;field&quot;: &quot;Action&quot;,
+      &quot;matched_values&quot;: [
+        &quot;iam:Get*&quot;
+      ],
+      &quot;recommendation&quot;: &quot;Inspect which actions the pattern matches and whether its ongoing breadth is intentional.&quot;,
+      &quot;review_priority&quot;: &quot;medium&quot;,
+      &quot;rule_id&quot;: &quot;IAM003&quot;,
+      &quot;statement_context&quot;: {
+        &quot;Action&quot;: [
+          &quot;s3:*&quot;,
+          &quot;iam:Get*&quot;
+        ],
+        &quot;Effect&quot;: &quot;Allow&quot;,
+        &quot;Resource&quot;: &quot;*&quot;,
+        &quot;Sid&quot;: &quot;SyntheticStorageWildcard&quot;
+      },
+      &quot;statement_index&quot;: 1,
+      &quot;statement_sid&quot;: &quot;SyntheticStorageWildcard&quot;,
+      &quot;title&quot;: &quot;Allow uses a partial action wildcard&quot;
+    },
+    {
+      &quot;effect&quot;: &quot;Allow&quot;,
+      &quot;explanation&quot;: &quot;NotAction defines exclusions. Its meaning depends on the statement effect and applicable scope. A Deny does not grant access to excluded items.&quot;,
+      &quot;field&quot;: &quot;NotAction&quot;,
+      &quot;matched_values&quot;: [
+        &quot;iam:*&quot;
+      ],
+      &quot;recommendation&quot;: &quot;Review the complement of the listed values, conditions, and all applicable policies; this tool does not expand exclusions.&quot;,
+      &quot;review_priority&quot;: &quot;medium&quot;,
+      &quot;rule_id&quot;: &quot;IAM005&quot;,
+      &quot;statement_context&quot;: {
+        &quot;Effect&quot;: &quot;Allow&quot;,
+        &quot;NotAction&quot;: &quot;iam:*&quot;,
+        &quot;NotResource&quot;: &quot;arn:aws:s3:::amzn-s3-demo-excluded-bucket&quot;,
+        &quot;Sid&quot;: &quot;SyntheticExclusionAllow&quot;
+      },
+      &quot;statement_index&quot;: 2,
+      &quot;statement_sid&quot;: &quot;SyntheticExclusionAllow&quot;,
+      &quot;title&quot;: &quot;Allow uses NotAction; manual review required&quot;
+    },
+    {
+      &quot;effect&quot;: &quot;Allow&quot;,
+      &quot;explanation&quot;: &quot;Resource &#x27;*&#x27; may be required for actions that do not support resource-level permissions. This is a review prompt, not a vulnerability verdict.&quot;,
+      &quot;field&quot;: &quot;Resource&quot;,
+      &quot;matched_values&quot;: [
+        &quot;*&quot;
+      ],
+      &quot;recommendation&quot;: &quot;Check action-specific resource support before considering a narrower ARN or splitting the statement.&quot;,
+      &quot;review_priority&quot;: &quot;informational&quot;,
+      &quot;rule_id&quot;: &quot;IAM004&quot;,
+      &quot;statement_context&quot;: {
+        &quot;Action&quot;: &quot;*&quot;,
+        &quot;Condition&quot;: {
+          &quot;StringEquals&quot;: {
+            &quot;aws:RequestedRegion&quot;: &quot;us-west-2&quot;
+          }
+        },
+        &quot;Effect&quot;: &quot;Allow&quot;,
+        &quot;Resource&quot;: &quot;*&quot;,
+        &quot;Sid&quot;: &quot;SyntheticBroadAllow&quot;
+      },
+      &quot;statement_index&quot;: 0,
+      &quot;statement_sid&quot;: &quot;SyntheticBroadAllow&quot;,
+      &quot;title&quot;: &quot;Allow uses the all-resources token&quot;
+    },
+    {
+      &quot;effect&quot;: &quot;Allow&quot;,
+      &quot;explanation&quot;: &quot;Resource &#x27;*&#x27; may be required for actions that do not support resource-level permissions. This is a review prompt, not a vulnerability verdict.&quot;,
+      &quot;field&quot;: &quot;Resource&quot;,
+      &quot;matched_values&quot;: [
+        &quot;*&quot;
+      ],
+      &quot;recommendation&quot;: &quot;Check action-specific resource support before considering a narrower ARN or splitting the statement.&quot;,
+      &quot;review_priority&quot;: &quot;informational&quot;,
+      &quot;rule_id&quot;: &quot;IAM004&quot;,
+      &quot;statement_context&quot;: {
+        &quot;Action&quot;: [
+          &quot;s3:*&quot;,
+          &quot;iam:Get*&quot;
+        ],
+        &quot;Effect&quot;: &quot;Allow&quot;,
+        &quot;Resource&quot;: &quot;*&quot;,
+        &quot;Sid&quot;: &quot;SyntheticStorageWildcard&quot;
+      },
+      &quot;statement_index&quot;: 1,
+      &quot;statement_sid&quot;: &quot;SyntheticStorageWildcard&quot;,
+      &quot;title&quot;: &quot;Allow uses the all-resources token&quot;
+    },
+    {
+      &quot;effect&quot;: &quot;Deny&quot;,
+      &quot;explanation&quot;: &quot;NotAction defines exclusions. Its meaning depends on the statement effect and applicable scope. A Deny does not grant access to excluded items.&quot;,
+      &quot;field&quot;: &quot;NotAction&quot;,
+      &quot;matched_values&quot;: [
+        &quot;iam:*&quot;
+      ],
+      &quot;recommendation&quot;: &quot;Review the complement of the listed values, conditions, and all applicable policies; this tool does not expand exclusions.&quot;,
+      &quot;review_priority&quot;: &quot;informational&quot;,
+      &quot;rule_id&quot;: &quot;IAM005&quot;,
+      &quot;statement_context&quot;: {
+        &quot;Condition&quot;: {
+          &quot;StringNotEquals&quot;: {
+            &quot;aws:RequestedRegion&quot;: &quot;us-west-2&quot;
+          }
+        },
+        &quot;Effect&quot;: &quot;Deny&quot;,
+        &quot;NotAction&quot;: [
+          &quot;iam:*&quot;
+        ],
+        &quot;Resource&quot;: &quot;*&quot;,
+        &quot;Sid&quot;: &quot;SyntheticRegionalDeny&quot;
+      },
+      &quot;statement_index&quot;: 3,
+      &quot;statement_sid&quot;: &quot;SyntheticRegionalDeny&quot;,
+      &quot;title&quot;: &quot;Deny uses NotAction; manual review required&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;This is structural triage, not full AWS policy validation or an effective-permissions calculation.&quot;,
+    &quot;Only identity-based policy documents are supported. Resource policies, trust policies, SCPs, and RCPs are out of scope.&quot;,
+    &quot;Conditions and Deny statements are preserved but not evaluated; they do not suppress Allow rule matches.&quot;,
+    &quot;Actions, ARNs, service resource support, policy variables, and condition operators are not checked against AWS catalogs.&quot;,
+    &quot;No rule matches does not mean a policy is safe, deployable, or least privilege.&quot;
+  ],
+  &quot;policy_context&quot;: {
+    &quot;Statement&quot;: [
+      {
+        &quot;Action&quot;: &quot;*&quot;,
+        &quot;Condition&quot;: {
+          &quot;StringEquals&quot;: {
+            &quot;aws:RequestedRegion&quot;: &quot;us-west-2&quot;
+          }
+        },
+        &quot;Effect&quot;: &quot;Allow&quot;,
+        &quot;Resource&quot;: &quot;*&quot;,
+        &quot;Sid&quot;: &quot;SyntheticBroadAllow&quot;
+      },
+      {
+        &quot;Action&quot;: [
+          &quot;s3:*&quot;,
+          &quot;iam:Get*&quot;
+        ],
+        &quot;Effect&quot;: &quot;Allow&quot;,
+        &quot;Resource&quot;: &quot;*&quot;,
+        &quot;Sid&quot;: &quot;SyntheticStorageWildcard&quot;
+      },
+      {
+        &quot;Effect&quot;: &quot;Allow&quot;,
+        &quot;NotAction&quot;: &quot;iam:*&quot;,
+        &quot;NotResource&quot;: &quot;arn:aws:s3:::amzn-s3-demo-excluded-bucket&quot;,
+        &quot;Sid&quot;: &quot;SyntheticExclusionAllow&quot;
+      },
+      {
+        &quot;Condition&quot;: {
+          &quot;StringNotEquals&quot;: {
+            &quot;aws:RequestedRegion&quot;: &quot;us-west-2&quot;
+          }
+        },
+        &quot;Effect&quot;: &quot;Deny&quot;,
+        &quot;NotAction&quot;: [
+          &quot;iam:*&quot;
+        ],
+        &quot;Resource&quot;: &quot;*&quot;,
+        &quot;Sid&quot;: &quot;SyntheticRegionalDeny&quot;
+      }
+    ],
+    &quot;Version&quot;: &quot;2012-10-17&quot;
+  },
+  &quot;policy_version&quot;: &quot;2012-10-17&quot;,
+  &quot;rule_match_count&quot;: 8,
+  &quot;schema_version&quot;: 1,
+  &quot;statement_count&quot;: 4,
+  &quot;tool&quot;: &quot;iam-policy-reviewer&quot;
+}</pre></details></section><section class="panel" id="action-2"><p class="section-kicker">Action 2 / plan_remediation</p><h2>Remediation work queue</h2><p class="caption">Dataset: <strong>remediation_demo</strong> · Call: demo-2</p><div class="metrics"><div class="metric"><strong>4</strong><span>Active</span></div><div class="metric"><strong>2</strong><span>Overdue</span></div><div class="metric"><strong>1</strong><span>Due today</span></div><div class="metric"><strong>1</strong><span>Unassigned active</span></div></div><p class="caption">Snapshot: <strong>2026-12-12</strong> · 1 supplied resolved records. Active before resolved; active findings by severity, business criticality, internet exposure, earliest due date, then case-sensitive ID. Resolved findings by ID.</p><div class="table-wrap"><table><thead><tr><th scope="col">Queue</th><th scope="col">Finding</th><th scope="col">Severity</th><th scope="col">Owner</th><th scope="col">Due</th><th scope="col">Status and context</th></tr></thead><tbody><tr><td>1</td><td><strong>DEMO-001</strong><span>Synthetic: overly broad production role</span><small>Asset: fictional-checkout-service</small></td><td><span class="badge urgent">high</span></td><td>Example Platform Team</td><td>2026-12-18<small><span class="badge neutral">upcoming</span></small></td><td><span class="badge neutral">in progress</span><small>Business: critical<small>Internet exposed: No</small></small></td></tr><tr><td>2</td><td><strong>DEMO-002</strong><span>Synthetic: stale public application dependency</span><small>Asset: fictional-marketing-portal</small></td><td><span class="badge urgent">high</span></td><td><span class="badge attention">unassigned</span></td><td>2026-12-10<small><span class="badge urgent">overdue</span></small><small>2 days overdue</small></td><td><span class="badge neutral">open</span><small>Business: standard<small>Internet exposed: Yes</small></small></td></tr><tr><td>3</td><td><strong>DEMO-003</strong><span>Synthetic: missing log retention documentation</span><small>Asset: fictional-internal-analytics</small></td><td><span class="badge attention">medium</span></td><td>Example Operations Team</td><td>2026-12-12<small><span class="badge attention">due today</span></small></td><td><span class="badge neutral">open</span><small>Business: high<small>Internet exposed: No</small></small></td></tr><tr><td>4</td><td><strong>DEMO-004</strong><span>Synthetic: obsolete development account</span><small>Asset: fictional-development-sandbox</small></td><td><span class="badge neutral">low</span></td><td>Example IT Team</td><td>2026-12-01<small><span class="badge urgent">overdue</span></small><small>11 days overdue</small></td><td><span class="badge neutral">open</span><small>Business: standard<small>Internet exposed: No</small></small></td></tr><tr><td>Resolved</td><td><strong>DEMO-005</strong><span>Synthetic: public storage policy removed</span><small>Asset: fictional-demo-storage</small></td><td><span class="badge urgent">critical</span></td><td>Example Cloud Team</td><td>2026-12-05<small><span class="badge neutral">resolved</span></small></td><td><span class="badge neutral">resolved</span><small>Business: high<small>Internet exposed: Yes</small></small></td></tr></tbody></table></div><aside class="limits"><strong>Interpretation limits</strong><ul><li>Ordering is a transparent triage policy, not a validated risk score or SLA.</li><li>Severity, asset criticality, exposure, owner, dates, and status are supplied by the user and are not verified.</li><li>Higher severity, criticality, and exposure take precedence over due dates; review urgent exceptions with an accountable decision maker.</li><li>A resolved status is a supplied assertion, not evidence that remediation was verified.</li></ul></aside><details><summary>Inspect the complete machine-readable result</summary><pre>{
+  &quot;as_of&quot;: &quot;2026-12-12&quot;,
+  &quot;findings&quot;: [
+    {
+      &quot;finding&quot;: {
+        &quot;asset&quot;: &quot;fictional-checkout-service&quot;,
+        &quot;business_criticality&quot;: &quot;critical&quot;,
+        &quot;due_date&quot;: &quot;2026-12-18&quot;,
+        &quot;id&quot;: &quot;DEMO-001&quot;,
+        &quot;internet_exposed&quot;: false,
+        &quot;owner&quot;: &quot;Example Platform Team&quot;,
+        &quot;severity&quot;: &quot;high&quot;,
+        &quot;status&quot;: &quot;in_progress&quot;,
+        &quot;title&quot;: &quot;Synthetic: overly broad production role&quot;
+      },
+      &quot;planning&quot;: {
+        &quot;days_overdue&quot;: 0,
+        &quot;due_state&quot;: &quot;upcoming&quot;,
+        &quot;ordering_factors&quot;: [
+          &quot;severity=high&quot;,
+          &quot;business_criticality=critical&quot;,
+          &quot;internet_exposed=false&quot;,
+          &quot;due_date=2026-12-18&quot;,
+          &quot;id=DEMO-001 (final tie-break)&quot;
+        ],
+        &quot;owner_state&quot;: &quot;assigned&quot;,
+        &quot;queue_position&quot;: 1,
+        &quot;review_note&quot;: &quot;Confirm owner, evidence, dependencies, and capacity before committing to this order.&quot;
+      }
+    },
+    {
+      &quot;finding&quot;: {
+        &quot;asset&quot;: &quot;fictional-marketing-portal&quot;,
+        &quot;business_criticality&quot;: &quot;standard&quot;,
+        &quot;due_date&quot;: &quot;2026-12-10&quot;,
+        &quot;id&quot;: &quot;DEMO-002&quot;,
+        &quot;internet_exposed&quot;: true,
+        &quot;owner&quot;: null,
+        &quot;severity&quot;: &quot;high&quot;,
+        &quot;status&quot;: &quot;open&quot;,
+        &quot;title&quot;: &quot;Synthetic: stale public application dependency&quot;
+      },
+      &quot;planning&quot;: {
+        &quot;days_overdue&quot;: 2,
+        &quot;due_state&quot;: &quot;overdue&quot;,
+        &quot;ordering_factors&quot;: [
+          &quot;severity=high&quot;,
+          &quot;business_criticality=standard&quot;,
+          &quot;internet_exposed=true&quot;,
+          &quot;due_date=2026-12-10&quot;,
+          &quot;id=DEMO-002 (final tie-break)&quot;
+        ],
+        &quot;owner_state&quot;: &quot;unassigned&quot;,
+        &quot;queue_position&quot;: 2,
+        &quot;review_note&quot;: &quot;Confirm owner, evidence, dependencies, and capacity before committing to this order.&quot;
+      }
+    },
+    {
+      &quot;finding&quot;: {
+        &quot;asset&quot;: &quot;fictional-internal-analytics&quot;,
+        &quot;business_criticality&quot;: &quot;high&quot;,
+        &quot;due_date&quot;: &quot;2026-12-12&quot;,
+        &quot;id&quot;: &quot;DEMO-003&quot;,
+        &quot;internet_exposed&quot;: false,
+        &quot;owner&quot;: &quot;Example Operations Team&quot;,
+        &quot;severity&quot;: &quot;medium&quot;,
+        &quot;status&quot;: &quot;open&quot;,
+        &quot;title&quot;: &quot;Synthetic: missing log retention documentation&quot;
+      },
+      &quot;planning&quot;: {
+        &quot;days_overdue&quot;: 0,
+        &quot;due_state&quot;: &quot;due_today&quot;,
+        &quot;ordering_factors&quot;: [
+          &quot;severity=medium&quot;,
+          &quot;business_criticality=high&quot;,
+          &quot;internet_exposed=false&quot;,
+          &quot;due_date=2026-12-12&quot;,
+          &quot;id=DEMO-003 (final tie-break)&quot;
+        ],
+        &quot;owner_state&quot;: &quot;assigned&quot;,
+        &quot;queue_position&quot;: 3,
+        &quot;review_note&quot;: &quot;Confirm owner, evidence, dependencies, and capacity before committing to this order.&quot;
+      }
+    },
+    {
+      &quot;finding&quot;: {
+        &quot;asset&quot;: &quot;fictional-development-sandbox&quot;,
+        &quot;business_criticality&quot;: &quot;standard&quot;,
+        &quot;due_date&quot;: &quot;2026-12-01&quot;,
+        &quot;id&quot;: &quot;DEMO-004&quot;,
+        &quot;internet_exposed&quot;: false,
+        &quot;owner&quot;: &quot;Example IT Team&quot;,
+        &quot;severity&quot;: &quot;low&quot;,
+        &quot;status&quot;: &quot;open&quot;,
+        &quot;title&quot;: &quot;Synthetic: obsolete development account&quot;
+      },
+      &quot;planning&quot;: {
+        &quot;days_overdue&quot;: 11,
+        &quot;due_state&quot;: &quot;overdue&quot;,
+        &quot;ordering_factors&quot;: [
+          &quot;severity=low&quot;,
+          &quot;business_criticality=standard&quot;,
+          &quot;internet_exposed=false&quot;,
+          &quot;due_date=2026-12-01&quot;,
+          &quot;id=DEMO-004 (final tie-break)&quot;
+        ],
+        &quot;owner_state&quot;: &quot;assigned&quot;,
+        &quot;queue_position&quot;: 4,
+        &quot;review_note&quot;: &quot;Confirm owner, evidence, dependencies, and capacity before committing to this order.&quot;
+      }
+    },
+    {
+      &quot;finding&quot;: {
+        &quot;asset&quot;: &quot;fictional-demo-storage&quot;,
+        &quot;business_criticality&quot;: &quot;high&quot;,
+        &quot;due_date&quot;: &quot;2026-12-05&quot;,
+        &quot;id&quot;: &quot;DEMO-005&quot;,
+        &quot;internet_exposed&quot;: true,
+        &quot;owner&quot;: &quot;Example Cloud Team&quot;,
+        &quot;severity&quot;: &quot;critical&quot;,
+        &quot;status&quot;: &quot;resolved&quot;,
+        &quot;title&quot;: &quot;Synthetic: public storage policy removed&quot;
+      },
+      &quot;planning&quot;: {
+        &quot;days_overdue&quot;: 0,
+        &quot;due_state&quot;: &quot;resolved&quot;,
+        &quot;ordering_factors&quot;: [],
+        &quot;owner_state&quot;: &quot;assigned&quot;,
+        &quot;queue_position&quot;: null,
+        &quot;review_note&quot;: &quot;Resolved items are excluded from the active queue; closure is not independently verified.&quot;
+      }
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;Ordering is a transparent triage policy, not a validated risk score or SLA.&quot;,
+    &quot;Severity, asset criticality, exposure, owner, dates, and status are supplied by the user and are not verified.&quot;,
+    &quot;Higher severity, criticality, and exposure take precedence over due dates; review urgent exceptions with an accountable decision maker.&quot;,
+    &quot;A resolved status is a supplied assertion, not evidence that remediation was verified.&quot;
+  ],
+  &quot;ordering_policy&quot;: &quot;Active before resolved; active findings by severity, business criticality, internet exposure, earliest due date, then case-sensitive ID. Resolved findings by ID.&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;summary&quot;: {
+    &quot;active&quot;: 4,
+    &quot;by_status&quot;: {
+      &quot;in_progress&quot;: 1,
+      &quot;open&quot;: 3,
+      &quot;resolved&quot;: 1
+    },
+    &quot;due_today&quot;: 1,
+    &quot;overdue&quot;: 2,
+    &quot;resolved&quot;: 1,
+    &quot;total&quot;: 5,
+    &quot;unassigned_active&quot;: 1
+  }
+}</pre></details></section><section class="panel" id="action-3"><p class="section-kicker">Action 3 / inspect_source_ledger</p><h2>Research source ledger</h2><p class="caption">Dataset: <strong>research_demo</strong> · Call: demo-3</p><div class="metrics"><div class="metric"><strong>4</strong><span>Sources</span></div><div class="metric"><strong>3</strong><span>Claims</span></div><div class="metric"><strong>5</strong><span>Review flags</span></div><div class="metric"><strong>1</strong><span>Stale observations</span></div></div><p class="caption">Snapshot: <strong>2026-12-12T12:00:00Z</strong> · Observation window: 30 days. Confidence and verification status are analyst-supplied labels.</p><h3>Provenance review flags</h3><div class="table-wrap"><table><thead><tr><th scope="col">Flag</th><th scope="col">Record IDs</th><th scope="col">Review reason</th></tr></thead><tbody><tr><td><span class="badge neutral">duplicate url</span></td><td>SRC-001, SRC-002</td><td>These source records share a normalized URL: https://example.com/supplier/services</td></tr><tr><td><span class="badge neutral">source future</span></td><td>SRC-004</td><td>Observation is after as_of.</td></tr><tr><td><span class="badge neutral">source stale</span></td><td>SRC-003</td><td>Observation is older than 30 days.</td></tr><tr><td><span class="badge neutral">unreferenced source</span></td><td>SRC-004</td><td>Source is not linked to any claim.</td></tr><tr><td><span class="badge neutral">unsupported claim</span></td><td>CLM-003</td><td>Claim has no linked source records.</td></tr></tbody></table></div><h3>Claim-to-source register</h3><div class="table-wrap"><table><thead><tr><th scope="col">Claim ID</th><th scope="col">Supplied claim</th><th scope="col">Sources</th><th scope="col">Confidence label</th><th scope="col">Verification label</th></tr></thead><tbody><tr><td><strong>CLM-001</strong></td><td>The fictional supplier describes a managed monitoring service.</td><td>SRC-001, SRC-002</td><td>medium</td><td>unreviewed</td></tr><tr><td><strong>CLM-002</strong></td><td>A fictional announcement described a planned support expansion.</td><td>SRC-003</td><td>low</td><td>partially verified</td></tr><tr><td><strong>CLM-003</strong></td><td>The supplier may offer round-the-clock support; this claim still needs a source.</td><td>No linked sources</td><td>low</td><td>unreviewed</td></tr></tbody></table></div><h3>Source observations</h3><div class="table-wrap"><table><thead><tr><th scope="col">Source</th><th scope="col">Supplied description</th><th scope="col">URL (not fetched)</th><th scope="col">Observed at</th><th scope="col">Freshness</th></tr></thead><tbody><tr><td><strong>SRC-001</strong><small>Example Supplier</small></td><td>Fictional supplier service description<small>Synthetic source record; no website was consulted.</small></td><td><code>https://example.com/supplier/services#overview</code></td><td>2026-12-01T10:00:00Z</td><td><span class="badge neutral">within window</span></td></tr><tr><td><strong>SRC-002</strong><small>Example Supplier</small></td><td>Alternate capture of the service description<small>Same normalized URL as SRC-001; not independent corroboration.</small></td><td><code>HTTPS://EXAMPLE.COM/supplier/services#details</code></td><td>2026-12-02T10:00:00Z</td><td><span class="badge neutral">within window</span></td></tr><tr><td><strong>SRC-003</strong><small>Example Bulletin</small></td><td>Fictional historical announcement<small>Deliberately old observation to demonstrate a stale flag.</small></td><td><code>https://example.com/bulletin?id=42&amp;edition=archive</code></td><td>2026-10-01T10:00:00Z</td><td><span class="badge attention">stale</span></td></tr><tr><td><strong>SRC-004</strong><small>Example Supplier</small></td><td>Fictional release notice<small>Deliberately future timestamp to demonstrate a review flag.</small></td><td><code>https://example.com/releases/future</code></td><td>2026-12-13T10:00:00Z</td><td><span class="badge attention">future</span></td></tr></tbody></table></div><aside class="limits"><strong>Interpretation limits</strong><ul><li>This report checks supplied records, not source authenticity or claim truth.</li><li>Confidence and verification status are analyst-supplied labels.</li><li>Freshness measures observation time, not publication date or source validity.</li><li>Different URLs or publishers do not establish independent corroboration.</li></ul></aside><details><summary>Inspect the complete machine-readable result</summary><pre>{
+  &quot;as_of&quot;: &quot;2026-12-12T12:00:00Z&quot;,
+  &quot;claims&quot;: [
+    {
+      &quot;confidence&quot;: &quot;medium&quot;,
+      &quot;id&quot;: &quot;CLM-001&quot;,
+      &quot;source_ids&quot;: [
+        &quot;SRC-001&quot;,
+        &quot;SRC-002&quot;
+      ],
+      &quot;text&quot;: &quot;The fictional supplier describes a managed monitoring service.&quot;,
+      &quot;verification_status&quot;: &quot;unreviewed&quot;
+    },
+    {
+      &quot;confidence&quot;: &quot;low&quot;,
+      &quot;id&quot;: &quot;CLM-002&quot;,
+      &quot;source_ids&quot;: [
+        &quot;SRC-003&quot;
+      ],
+      &quot;text&quot;: &quot;A fictional announcement described a planned support expansion.&quot;,
+      &quot;verification_status&quot;: &quot;partially_verified&quot;
+    },
+    {
+      &quot;confidence&quot;: &quot;low&quot;,
+      &quot;id&quot;: &quot;CLM-003&quot;,
+      &quot;source_ids&quot;: [],
+      &quot;text&quot;: &quot;The supplier may offer round-the-clock support; this claim still needs a source.&quot;,
+      &quot;verification_status&quot;: &quot;unreviewed&quot;
+    }
+  ],
+  &quot;limitations&quot;: [
+    &quot;This report checks supplied records, not source authenticity or claim truth.&quot;,
+    &quot;Confidence and verification status are analyst-supplied labels.&quot;,
+    &quot;Freshness measures observation time, not publication date or source validity.&quot;,
+    &quot;Different URLs or publishers do not establish independent corroboration.&quot;
+  ],
+  &quot;project&quot;: &quot;Synthetic supplier research exercise&quot;,
+  &quot;schema_version&quot;: 1,
+  &quot;sources&quot;: [
+    {
+      &quot;freshness&quot;: &quot;within_window&quot;,
+      &quot;id&quot;: &quot;SRC-001&quot;,
+      &quot;normalized_url&quot;: &quot;https://example.com/supplier/services&quot;,
+      &quot;note&quot;: &quot;Synthetic source record; no website was consulted.&quot;,
+      &quot;observed_at&quot;: &quot;2026-12-01T10:00:00Z&quot;,
+      &quot;publisher&quot;: &quot;Example Supplier&quot;,
+      &quot;title&quot;: &quot;Fictional supplier service description&quot;,
+      &quot;url&quot;: &quot;https://example.com/supplier/services#overview&quot;
+    },
+    {
+      &quot;freshness&quot;: &quot;within_window&quot;,
+      &quot;id&quot;: &quot;SRC-002&quot;,
+      &quot;normalized_url&quot;: &quot;https://example.com/supplier/services&quot;,
+      &quot;note&quot;: &quot;Same normalized URL as SRC-001; not independent corroboration.&quot;,
+      &quot;observed_at&quot;: &quot;2026-12-02T10:00:00Z&quot;,
+      &quot;publisher&quot;: &quot;Example Supplier&quot;,
+      &quot;title&quot;: &quot;Alternate capture of the service description&quot;,
+      &quot;url&quot;: &quot;HTTPS://EXAMPLE.COM/supplier/services#details&quot;
+    },
+    {
+      &quot;freshness&quot;: &quot;stale&quot;,
+      &quot;id&quot;: &quot;SRC-003&quot;,
+      &quot;normalized_url&quot;: &quot;https://example.com/bulletin?id=42&amp;edition=archive&quot;,
+      &quot;note&quot;: &quot;Deliberately old observation to demonstrate a stale flag.&quot;,
+      &quot;observed_at&quot;: &quot;2026-10-01T10:00:00Z&quot;,
+      &quot;publisher&quot;: &quot;Example Bulletin&quot;,
+      &quot;title&quot;: &quot;Fictional historical announcement&quot;,
+      &quot;url&quot;: &quot;https://example.com/bulletin?id=42&amp;edition=archive&quot;
+    },
+    {
+      &quot;freshness&quot;: &quot;future&quot;,
+      &quot;id&quot;: &quot;SRC-004&quot;,
+      &quot;normalized_url&quot;: &quot;https://example.com/releases/future&quot;,
+      &quot;note&quot;: &quot;Deliberately future timestamp to demonstrate a review flag.&quot;,
+      &quot;observed_at&quot;: &quot;2026-12-13T10:00:00Z&quot;,
+      &quot;publisher&quot;: &quot;Example Supplier&quot;,
+      &quot;title&quot;: &quot;Fictional release notice&quot;,
+      &quot;url&quot;: &quot;https://example.com/releases/future&quot;
+    }
+  ],
+  &quot;stale_days&quot;: 30,
+  &quot;summary&quot;: {
+    &quot;claim_count&quot;: 3,
+    &quot;freshness_counts&quot;: {
+      &quot;future&quot;: 1,
+      &quot;stale&quot;: 1,
+      &quot;within_window&quot;: 2
+    },
+    &quot;source_count&quot;: 4,
+    &quot;warning_count&quot;: 5
+  },
+  &quot;warnings&quot;: [
+    {
+      &quot;code&quot;: &quot;duplicate_url&quot;,
+      &quot;ids&quot;: [
+        &quot;SRC-001&quot;,
+        &quot;SRC-002&quot;
+      ],
+      &quot;message&quot;: &quot;These source records share a normalized URL: https://example.com/supplier/services&quot;
+    },
+    {
+      &quot;code&quot;: &quot;source_future&quot;,
+      &quot;ids&quot;: [
+        &quot;SRC-004&quot;
+      ],
+      &quot;message&quot;: &quot;Observation is after as_of.&quot;
+    },
+    {
+      &quot;code&quot;: &quot;source_stale&quot;,
+      &quot;ids&quot;: [
+        &quot;SRC-003&quot;
+      ],
+      &quot;message&quot;: &quot;Observation is older than 30 days.&quot;
+    },
+    {
+      &quot;code&quot;: &quot;unreferenced_source&quot;,
+      &quot;ids&quot;: [
+        &quot;SRC-004&quot;
+      ],
+      &quot;message&quot;: &quot;Source is not linked to any claim.&quot;
+    },
+    {
+      &quot;code&quot;: &quot;unsupported_claim&quot;,
+      &quot;ids&quot;: [
+        &quot;CLM-003&quot;
+      ],
+      &quot;message&quot;: &quot;Claim has no linked source records.&quot;
+    }
+  ]
+}</pre></details></section><p class="footer">Generated locally from supplied material. No assurance of security, compliance, source authenticity, or effective permissions. All rows are shown; complete result context is available in each expandable section and in run.json.</p></main></body></html>

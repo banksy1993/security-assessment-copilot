@@ -1,0 +1,31 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "SyntheticBroadAllow",
+      "Effect": "Allow",
+      "Action": "*",
+      "Resource": "*",
+      "Condition": {"StringEquals": {"aws:RequestedRegion": "us-west-2"}}
+    },
+    {
+      "Sid": "SyntheticStorageWildcard",
+      "Effect": "Allow",
+      "Action": ["s3:*", "iam:Get*"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "SyntheticExclusionAllow",
+      "Effect": "Allow",
+      "NotAction": "iam:*",
+      "NotResource": "arn:aws:s3:::amzn-s3-demo-excluded-bucket"
+    },
+    {
+      "Sid": "SyntheticRegionalDeny",
+      "Effect": "Deny",
+      "NotAction": ["iam:*"],
+      "Resource": "*",
+      "Condition": {"StringNotEquals": {"aws:RequestedRegion": "us-west-2"}}
+    }
+  ]
+}

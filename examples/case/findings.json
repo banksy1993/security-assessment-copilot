@@ -1,0 +1,7 @@
+[
+  {"id":"DEMO-001","title":"Synthetic: overly broad production role","asset":"fictional-checkout-service","severity":"high","business_criticality":"critical","internet_exposed":false,"owner":"Example Platform Team","status":"in_progress","due_date":"2026-12-18"},
+  {"id":"DEMO-002","title":"Synthetic: stale public application dependency","asset":"fictional-marketing-portal","severity":"high","business_criticality":"standard","internet_exposed":true,"owner":null,"status":"open","due_date":"2026-12-10"},
+  {"id":"DEMO-003","title":"Synthetic: missing log retention documentation","asset":"fictional-internal-analytics","severity":"medium","business_criticality":"high","internet_exposed":false,"owner":"Example Operations Team","status":"open","due_date":"2026-12-12"},
+  {"id":"DEMO-004","title":"Synthetic: obsolete development account","asset":"fictional-development-sandbox","severity":"low","business_criticality":"standard","internet_exposed":false,"owner":"Example IT Team","status":"open","due_date":"2026-12-01"},
+  {"id":"DEMO-005","title":"Synthetic: public storage policy removed","asset":"fictional-demo-storage","severity":"critical","business_criticality":"high","internet_exposed":true,"owner":"Example Cloud Team","status":"resolved","due_date":"2026-12-05"}
+]

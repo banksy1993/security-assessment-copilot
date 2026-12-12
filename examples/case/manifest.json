@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "case_name": "Synthetic security review workshop",
+  "goal": "Review the supplied IAM policy, remediation queue, and research ledger. Use the relevant tools, summarize their results separately, and identify the next analyst decisions. Do not imply these separate synthetic examples describe one real organization. Do not claim the environment is secure, the policy is deployable, or the research claims are true.",
+  "datasets": [
+    {
+      "id": "iam_demo",
+      "label": "Synthetic IAM policy for pattern review",
+      "kind": "iam_policy",
+      "path": "iam-policy.json"
+    },
+    {
+      "id": "remediation_demo",
+      "label": "Synthetic remediation work queue",
+      "kind": "remediation",
+      "path": "findings.json",
+      "as_of": "2026-12-12"
+    },
+    {
+      "id": "research_demo",
+      "label": "Synthetic public-source research ledger",
+      "kind": "source_ledger",
+      "path": "research.json",
+      "as_of": "2026-12-12T12:00:00Z",
+      "stale_days": 30
+    }
+  ]
+}
