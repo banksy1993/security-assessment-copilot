@@ -91,7 +91,7 @@ Reports can contain the supplied source material. Keep real cases and outputs ou
 python -m unittest discover -s tests -v
 ```
 
-Local validation: **26 tests passed on Python 3.12.16**. The scripted example completed with three tool calls and all three dataset results selected. The automated tests and CI use mocks and the scripted demo; they do not make live model calls. See the linked workflow for the observed hosted result after publication.
+Local validation: **26 tests passed on Python 3.12.16**. The scripted example completed with three tool calls and all three dataset results selected. The automated tests and CI use mocks and the scripted demo; they do not make live model calls. [GitHub Actions](https://github.com/banksy1993/security-assessment-copilot/actions/runs/49013928479) passed all 26 tests and the scripted demo on Python 3.11, 3.12, and 3.13.
 
 - [Architecture and boundaries](docs/architecture.md)
 - [Evaluation cases and validation status](docs/evaluation.md)
